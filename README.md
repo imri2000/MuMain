@@ -147,6 +147,8 @@ Typed into the chat input, in any build:
   frame timing and rendering statistics.
 - `$ping`: show the ping to the game server for a few seconds, in the top-right corner. The server has to
   answer round trip requests; on one that doesn't, it reads "no answer".
+- `$voice join <name>`, `$voice leave`, `$voice`: join or leave a voice channel of the game server; hold the
+  push-to-talk key (**Y**) to speak. See [the voice chat](docs/voice-chat.md).
 - `$effects on|off` and `$effects <system> on|off`, where `<system>` is `sprites`, `particles`,
   `skillmodels`, `boids`, `wingshadow`, `joints` or `wingextralayers`: turn rendering systems
   off to compare their cost.
