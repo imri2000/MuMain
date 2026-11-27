@@ -70,6 +70,25 @@ public:
     /// </summary>
     /// <param name="token">The token the server sends back.</param>
     void SendRoundTripRequest(uint32_t token);
+
+    /// <summary>
+    /// Sends a VoiceChannelJoinRequest (C1 F5 0E): the game server answers with a VoiceChannelJoinResult.
+    /// </summary>
+    /// <param name="channelName">The name of the voice channel.</param>
+    void SendVoiceChannelJoinRequest(const wchar_t* channelName);
+
+    /// <summary>
+    /// Sends a VoiceChannelLeaveRequest (C1 F5 10).
+    /// </summary>
+    void SendVoiceChannelLeaveRequest();
+
+    /// <summary>
+    /// Sends a VoiceDataSend (C2 F5 12): the audio the player speaks, which the server relays to the channel.
+    /// </summary>
+    /// <param name="sequence">The number of the message, counting up by one per message.</param>
+    /// <param name="opusData">The Opus frames, each prefixed by a byte with its length.</param>
+    /// <param name="length">The number of bytes of opusData.</param>
+    void SendVoiceData(uint16_t sequence, const uint8_t* opusData, int32_t length);
 };
 
 /// <summary>

@@ -124,4 +124,141 @@ public unsafe partial class ConnectionManager
             ManagedLog.Write(ManagedLog.Level.Error, $"NET: Round trip request staging failed, handle={handle}: {ex}");
         }
     }
+
+    /// <summary>
+    /// Sends a VoiceChannelJoinRequest (C1 F5 0E) to this connection.
+    /// </summary>
+    /// <param name="handle">The handle of the connection.</param>
+    /// <param name="channelName">The name of the voice channel, UTF-16; cut to the 20 bytes of the field in UTF-8.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player wants to join a voice channel by its name.
+    /// Causes reaction on server side: The server answers with a VoiceChannelJoinResult and, when the player joined,
+    /// sends the VoiceChannelMembers to all members.
+    /// shortcut: written by hand because the OpenMU packets package this library uses predates the packet.
+    /// </remarks>
+    [UnmanagedCallersOnly(EntryPoint = "ConnectionManager_SendVoiceChannelJoinRequest")]
+    public static void SendVoiceChannelJoinRequest(int handle, IntPtr channelName)
+    {
+        if (!Connections.TryGetValue(handle, out var connection))
+        {
+            return;
+        }
+
+        try
+        {
+            var name = NativeInterop.PtrToWideString(channelName) ?? string.Empty;
+            connection.CreateAndSend(pipeWriter =>
+            {
+                const int length = 24;
+                const int nameIndex = 4;
+                var packet = pipeWriter.GetSpan(length)[..length];
+                packet.Clear();
+                packet[0] = 0xC1;
+                packet[1] = length;
+                packet[2] = 0xF5;
+                packet[3] = 0x0E;
+                WriteUtf8Truncated(name, packet[nameIndex..]);
+                return length;
+            });
+        }
+        catch (Exception ex)
+        {
+            ManagedLog.Write(ManagedLog.Level.Error, $"NET: Voice channel join request staging failed, handle={handle}: {ex}");
+        }
+    }
+
+    /// <summary>
+    /// Sends a VoiceChannelLeaveRequest (C1 F5 10) to this connection.
+    /// </summary>
+    /// <param name="handle">The handle of the connection.</param>
+    /// <remarks>
+    /// shortcut: written by hand because the OpenMU packets package this library uses predates the packet.
+    /// </remarks>
+    [UnmanagedCallersOnly(EntryPoint = "ConnectionManager_SendVoiceChannelLeaveRequest")]
+    public static void SendVoiceChannelLeaveRequest(int handle)
+    {
+        if (!Connections.TryGetValue(handle, out var connection))
+        {
+            return;
+        }
+
+        try
+        {
+            connection.CreateAndSend(pipeWriter =>
+            {
+                const int length = 4;
+                var packet = pipeWriter.GetSpan(length)[..length];
+                packet[0] = 0xC1;
+                packet[1] = length;
+                packet[2] = 0xF5;
+                packet[3] = 0x10;
+                return length;
+            });
+        }
+        catch (Exception ex)
+        {
+            ManagedLog.Write(ManagedLog.Level.Error, $"NET: Voice channel leave request staging failed, handle={handle}: {ex}");
+        }
+    }
+
+    /// <summary>
+    /// Sends a VoiceDataSend (C2 F5 12) to this connection: the encoded audio the player speaks.
+    /// </summary>
+    /// <param name="handle">The handle of the connection.</param>
+    /// <param name="sequence">The number of the message, counting up by one per message.</param>
+    /// <param name="opusData">The Opus frames, each prefixed by a byte with its length.</param>
+    /// <param name="opusLength">The number of bytes of <paramref name="opusData"/>.</param>
+    /// <remarks>
+    /// shortcut: written by hand because the OpenMU packets package this library uses predates the packet.
+    /// </remarks>
+    [UnmanagedCallersOnly(EntryPoint = "ConnectionManager_SendVoiceData")]
+    public static void SendVoiceData(int handle, ushort sequence, byte* opusData, int opusLength)
+    {
+        const int headerLength = 7;
+        if (opusData == null || opusLength <= 0 || opusLength > ushort.MaxValue - headerLength
+            || !Connections.TryGetValue(handle, out var connection))
+        {
+            return;
+        }
+
+        try
+        {
+            var data = new ReadOnlySpan<byte>(opusData, opusLength).ToArray();
+            connection.CreateAndSend(pipeWriter =>
+            {
+                var length = headerLength + data.Length;
+                var packet = pipeWriter.GetSpan(length)[..length];
+                packet[0] = 0xC2;
+                BinaryPrimitives.WriteUInt16BigEndian(packet[1..], (ushort)length);
+                packet[3] = 0xF5;
+                packet[4] = 0x12;
+                BinaryPrimitives.WriteUInt16LittleEndian(packet[5..], sequence);
+                data.CopyTo(packet[headerLength..]);
+                return length;
+            });
+        }
+        catch (Exception ex)
+        {
+            ManagedLog.Write(ManagedLog.Level.Error, $"NET: Voice data staging failed, handle={handle}: {ex}");
+        }
+    }
+
+    /// <summary>
+    /// Writes the text in UTF-8 into the field, cut at a character boundary when it doesn't fit.
+    /// </summary>
+    private static void WriteUtf8Truncated(string text, Span<byte> field)
+    {
+        var length = Math.Min(text.Length, field.Length);
+        while (length > 0 && Encoding.UTF8.GetByteCount(text.AsSpan(0, length)) > field.Length)
+        {
+            length--;
+        }
+
+        if (length > 0 && char.IsHighSurrogate(text[length - 1]))
+        {
+            length--;
+        }
+
+        Encoding.UTF8.GetBytes(text.AsSpan(0, length), field);
+    }
 }

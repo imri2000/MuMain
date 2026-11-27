@@ -27,6 +27,16 @@ constexpr ManagedExport kManagedExports_Connection[] = {
     {"ConnectionManager_SendLogin"},
     // Libraries from before it can't measure the ping.
     {"ConnectionManager_SendRoundTripRequest", true},
+    // Libraries from before the voice chat have neither its messages nor its codec; the voice chat is then off.
+    {"ConnectionManager_SendVoiceChannelJoinRequest", true},
+    {"ConnectionManager_SendVoiceChannelLeaveRequest", true},
+    {"ConnectionManager_SendVoiceData", true},
+    {"VoiceEncoder_Create", true},
+    {"VoiceEncoder_Encode", true},
+    {"VoiceEncoder_Destroy", true},
+    {"VoiceDecoder_Create", true},
+    {"VoiceDecoder_Decode", true},
+    {"VoiceDecoder_Destroy", true},
     {"ConnectionManager_SendAuthenticateExt"},
     {"ConnectionManager_SendChatMessageExt"},
 };

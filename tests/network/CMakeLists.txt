@@ -316,3 +316,12 @@ mu_add_test(
         ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
     LINK_LIBS MuClient
 )
+
+# MuClient for the UTF-8 conversion of the names, which needs the platform's code-page shim off Windows.
+mu_add_test(
+    NAME test_voice_packets
+    SOURCES
+        test_voice_packets.cpp
+    LINK_LIBS
+        MuClient
+)

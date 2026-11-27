@@ -49,6 +49,43 @@ void PacketFunctions_ClientToServer_Custom::SendRoundTripRequest(uint32_t token)
     }
 }
 
+typedef void(CORECLR_DELEGATE_CALLTYPE* SendVoiceChannelJoinRequestFn)(int32_t, const char16_t*);
+
+void PacketFunctions_ClientToServer_Custom::SendVoiceChannelJoinRequest(const wchar_t* channelName)
+{
+    // A library from before the voice chat lacks it; the player then simply gets no answer.
+    static const SendVoiceChannelJoinRequestFn dotnet_SendVoiceChannelJoinRequest =
+        LoadManagedSymbol<SendVoiceChannelJoinRequestFn>("ConnectionManager_SendVoiceChannelJoinRequest");
+    if (dotnet_SendVoiceChannelJoinRequest)
+    {
+        dotnet_SendVoiceChannelJoinRequest(this->GetHandle(), MU_C16(channelName));
+    }
+}
+
+typedef void(CORECLR_DELEGATE_CALLTYPE* SendVoiceChannelLeaveRequestFn)(int32_t);
+
+void PacketFunctions_ClientToServer_Custom::SendVoiceChannelLeaveRequest()
+{
+    static const SendVoiceChannelLeaveRequestFn dotnet_SendVoiceChannelLeaveRequest =
+        LoadManagedSymbol<SendVoiceChannelLeaveRequestFn>("ConnectionManager_SendVoiceChannelLeaveRequest");
+    if (dotnet_SendVoiceChannelLeaveRequest)
+    {
+        dotnet_SendVoiceChannelLeaveRequest(this->GetHandle());
+    }
+}
+
+typedef void(CORECLR_DELEGATE_CALLTYPE* SendVoiceDataFn)(int32_t, uint16_t, const uint8_t*, int32_t);
+
+void PacketFunctions_ClientToServer_Custom::SendVoiceData(uint16_t sequence, const uint8_t* opusData, int32_t length)
+{
+    static const SendVoiceDataFn dotnet_SendVoiceData =
+        LoadManagedSymbol<SendVoiceDataFn>("ConnectionManager_SendVoiceData");
+    if (dotnet_SendVoiceData)
+    {
+        dotnet_SendVoiceData(this->GetHandle(), sequence, opusData, length);
+    }
+}
+
 typedef void(CORECLR_DELEGATE_CALLTYPE* SendAuthenticateExtFn)(int32_t, uint16_t, uint32_t);
 
 void PacketFunctions_ChatServer_Custom::SendAuthenticateExt(uint16_t roomId, uint32_t token)

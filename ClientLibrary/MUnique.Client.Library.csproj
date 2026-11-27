@@ -37,6 +37,8 @@
     <!-- Read by LibraryVersion for MuError.log. -->
     <AssemblyMetadata Include="OpenMuPacketsVersion" Value="$(OpenMuPacketsVersion)" />
     <PackageReference Include="Pipelines.Sockets.Unofficial" Version="2.2.8" />
+    <!-- The voice chat's Opus codec: a port to C#, so no native library is needed on any platform. -->
+    <PackageReference Include="Concentus" Version="2.2.3" />
   </ItemGroup>
 
   <ItemGroup>
