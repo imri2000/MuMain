@@ -9263,4 +9263,40 @@ Vollbild stellt den Monitor auf die gewählte Auflösung um.</value>
   <data name="Warp resets %d" xml:space="preserve">
     <value>R %d</value>
   </data>
+  <data name="VoicePanelTitle" xml:space="preserve">
+    <value>Sprache: %ls</value>
+  </data>
+  <data name="VoicePanelHint" xml:space="preserve">
+    <value>%ls halten zum Sprechen</value>
+  </data>
+  <data name="VoiceCannotSpeak" xml:space="preserve">
+    <value>Kein Mikrofon: du kannst nur zuhören</value>
+  </data>
+  <data name="VoiceJoined" xml:space="preserve">
+    <value>Du bist dem Sprachkanal %ls beigetreten. Halte %ls, um zu sprechen.</value>
+  </data>
+  <data name="VoiceLeft" xml:space="preserve">
+    <value>Du hast den Sprachkanal %ls verlassen.</value>
+  </data>
+  <data name="VoiceChannelFull" xml:space="preserve">
+    <value>Der Sprachkanal %ls ist voll.</value>
+  </data>
+  <data name="VoiceInvalidChannelName" xml:space="preserve">
+    <value>Das ist kein gültiger Name für einen Sprachkanal: Verwende Buchstaben, Ziffern, Leerzeichen, Binde- und Unterstriche.</value>
+  </data>
+  <data name="VoiceNotAvailable" xml:space="preserve">
+    <value>Der Sprachchat ist auf diesem Server nicht verfügbar.</value>
+  </data>
+  <data name="VoiceChatTitle" xml:space="preserve">
+    <value>Sprachchat</value>
+  </data>
+  <data name="VoiceJoin" xml:space="preserve">
+    <value>Beitreten</value>
+  </data>
+  <data name="VoiceJoinPrompt" xml:space="preserve">
+    <value>Der Name des Sprachkanals, dem du beitreten willst:</value>
+  </data>
+  <data name="VoiceUsage" xml:space="preserve">
+    <value>$voice join &lt;Name&gt; tritt einem Sprachkanal bei, $voice leave verlässt ihn, $voice allein fragt nach dem Namen.</value>
+  </data>
 </root>

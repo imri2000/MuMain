@@ -24,6 +24,12 @@
 #include "UI/Diagnostics/DiagnosticsOverlay.h"
 #include "UI/Diagnostics/PingOverlay.h"
 #include "Network/RoundTripMeter.h"
+#include "GameLogic/Voice/PushToTalkKey.h"
+#include "GameLogic/Voice/VoiceChat.h"
+#include "UI/Voice/VoiceChatPanel.h"
+#include "Data/GameConfig/GameConfig.h"
+#include "Core/Input/KeyState.h"
+#include "Render/RmlUi/RmlUiRuntime.h"
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Core/Utilities/PlatformInfo.h"
 #include "Core/Text/Utf8.h"
@@ -819,6 +825,22 @@ static void UpdatePing()
     UI::Diagnostics::PingOverlay::Update(meter.Read(now));
 }
 
+// The voice chat: in a channel only in the game world, speaking while the push-to-talk key is held and no text is
+// being typed.
+static void UpdateVoice()
+{
+    const auto& config = GameConfig::GetInstance();
+    const bool inWorld = SceneFlag == MAIN_SCENE && Hero != nullptr && SocketClient != nullptr &&
+                         g_bGameServerConnected && SocketClient->State() == Network::ConnectionState::Open;
+    const std::optional<int> key = GameLogic::Voice::ParsePushToTalkKey(config.GetPushToTalkKey());
+    const bool held = key && Core::Input::IsKeyDown(*key) && !RmlUiRuntime::Instance().IsTextInputActive();
+    auto& voice = GameLogic::Voice::Chat();
+    voice.Update(inWorld, held, config.GetVoiceVolume());
+    const std::wstring ownName = Hero != nullptr ? Hero->ID : L"";
+    UI::Voice::VoiceChatPanel::Update(voice.Read(GameLogic::Voice::VoiceChat::Clock::now(), ownName),
+                                      config.GetPushToTalkKey());
+}
+
 static void UpdateLoginSceneReconnect()
 {
     LoginSceneReconnect& reconnect = LoginSceneReconnect::Instance();
@@ -1302,6 +1324,7 @@ void MainScene(HDC hDC)
             FRAME_PROFILE(Overlay);
             UpdateDiagnostics();
             UpdatePing();
+            UpdateVoice();
             UI::Reconnect::RenderDialog();
         }
 

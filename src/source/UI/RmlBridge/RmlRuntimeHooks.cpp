@@ -6,6 +6,7 @@
 #include "Render/RmlUi/RmlUiRuntime.h"
 #include "UI/Diagnostics/DiagnosticsOverlay.h"
 #include "UI/Diagnostics/PingOverlay.h"
+#include "UI/Voice/VoiceChatPanel.h"
 #include "UI/RmlBridge/RmlClickSounds.h"
 #include "UI/RmlBridge/RmlDocumentHints.h"
 #include "UI/RmlBridge/RmlMarquee.h"
@@ -45,11 +46,13 @@ void InstallRuntimeHooks()
         LoadActiveThemeFonts();
         UI::Diagnostics::Initialize();
         UI::Diagnostics::PingOverlay::Initialize();
+        UI::Voice::VoiceChatPanel::Initialize();
     };
     hooks.beforeDestroy = []
     {
         UI::Diagnostics::Release();
         UI::Diagnostics::PingOverlay::Release();
+        UI::Voice::VoiceChatPanel::Release();
         ClearThemeFontCache();
     };
     hooks.beforeUpdate = []

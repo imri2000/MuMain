@@ -10,6 +10,7 @@ namespace CfgSections
     inline constexpr wchar_t CfgSectionConnectionSettings[] = L"CONNECTION SETTINGS";
     inline constexpr wchar_t CfgSectionCamera[] = L"Camera";
     inline constexpr wchar_t CfgSectionRender[] = L"Render";
+    inline constexpr wchar_t CfgSectionVoice[] = L"Voice";
 }
 
 namespace CfgKeys
@@ -25,6 +26,13 @@ namespace CfgKeys
     // Audio — volume 0 = off, >0 = on (no separate Enabled flag).
     inline constexpr wchar_t CfgKeySoundVolume[]  = L"SoundVolume";
     inline constexpr wchar_t CfgKeyMusicVolume[] = L"MusicVolume";
+
+    // Voice chat: the key held to speak (a letter, a digit or F1 to F12), the volume of the voices (0 to 10), and
+    // the devices, a part of their name; empty = the system's default device.
+    inline constexpr wchar_t CfgKeyPushToTalkKey[] = L"PushToTalkKey";
+    inline constexpr wchar_t CfgKeyVoiceVolume[] = L"VoiceVolume";
+    inline constexpr wchar_t CfgKeyVoiceInputDevice[] = L"InputDevice";
+    inline constexpr wchar_t CfgKeyVoiceOutputDevice[] = L"OutputDevice";
 
     // Login
     inline constexpr wchar_t CfgKeyRememberMe[]        = L"RememberMe";
@@ -115,6 +123,12 @@ namespace CfgDefaults
 
     inline constexpr int  CfgDefaultSoundVolume = 5;
     inline constexpr int  CfgDefaultMusicVolume = 5;
+
+    // Y is no hotkey of the game.
+    inline constexpr wchar_t CfgDefaultPushToTalkKey[] = L"Y";
+    inline constexpr int CfgDefaultVoiceVolume = 8;
+    inline constexpr int CfgMaxVoiceVolume = 10;
+    inline constexpr wchar_t CfgDefaultVoiceDevice[] = L"";
 
     inline constexpr bool CfgDefaultRememberMe = false;
     inline constexpr bool CfgDefaultSavePassword = false;

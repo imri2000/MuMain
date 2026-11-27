@@ -39,6 +39,25 @@ public:
     void SetSoundVolume(int level);
     void SetMusicVolume(int level);
 
+    // [Voice]: the voice chat's push-to-talk key, as written (see GameLogic::Voice::ParsePushToTalkKey), its volume
+    // (0 to CfgMaxVoiceVolume) and its devices (a part of their name; empty = the default device).
+    const std::wstring& GetPushToTalkKey() const
+    {
+        return m_pushToTalkKey;
+    }
+    int GetVoiceVolume() const
+    {
+        return m_voiceVolume;
+    }
+    const std::wstring& GetVoiceInputDevice() const
+    {
+        return m_voiceInputDevice;
+    }
+    const std::wstring& GetVoiceOutputDevice() const
+    {
+        return m_voiceOutputDevice;
+    }
+
     // Login
     bool GetRememberMe() const { return m_rememberMe; }
     void SetRememberMe(bool remember);
@@ -260,6 +279,11 @@ private:
 
     int  m_soundVolume;
     int  m_musicVolume;
+
+    std::wstring m_pushToTalkKey;
+    int m_voiceVolume;
+    std::wstring m_voiceInputDevice;
+    std::wstring m_voiceOutputDevice;
 
     std::vector<std::wstring> m_chatCommandFavourites;
     std::vector<std::wstring> m_chatCommandTemplates;

@@ -1,0 +1,16 @@
+<rml>
+<head>
+    <title>Voice chat</title>
+    <link type="text/rcss" href="base.rcss"/>
+    <link type="text/rcss" href="voice.rcss"/>
+</head>
+<body data-model="voice">
+    <!-- The voice channel the player is in: its members, who is speaking, and how to speak. -->
+    <div id="panel">
+        <div class="section-back"></div>
+        <div class="title">{{title}}</div>
+        <div class="member" data-for="member : members" data-class-speaking="member.speaking">{{member.name}}</div>
+        <div class="hint" data-class-warning="cannot_speak">{{hint}}</div>
+    </div>
+</body>
+</rml>

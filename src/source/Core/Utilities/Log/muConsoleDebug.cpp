@@ -42,6 +42,8 @@
 #include "UI/Windows/RememberPasswordPrompt.h"
 #include "Core/Utilities/StringUtils.h"
 #include "Network/RoundTripMeter.h"
+#include "GameLogic/Voice/VoiceChat.h"
+#include "UI/Voice/VoiceChatPanel.h"
 
 #ifdef _EDITOR
 #include "../MuEditor/UI/Console/MuEditorConsoleUI.h"
@@ -323,6 +325,26 @@ std::optional<double> ParseTargetFps(std::wstring_view argument)
 
     return fps;
 }
+constexpr std::wstring_view VoiceCommand = L"$voice";
+constexpr std::wstring_view VoiceJoinCommand = L"$voice join ";
+constexpr std::wstring_view VoiceLeaveCommand = L"$voice leave";
+
+// "$voice join <name>", "$voice leave", and "$voice" alone, which asks for the name of the channel.
+bool CheckVoiceCommand(std::wstring_view command)
+{
+    if (!command.starts_with(VoiceCommand))
+        return false;
+    if (command == VoiceCommand)
+        UI::Voice::VoiceChatPanel::PromptForChannel();
+    else if (command.starts_with(VoiceJoinCommand) && command.size() > VoiceJoinCommand.size())
+        GameLogic::Voice::Chat().RequestJoin(std::wstring(command.substr(VoiceJoinCommand.size())));
+    else if (command == VoiceLeaveCommand)
+        GameLogic::Voice::Chat().RequestLeave();
+    else
+        UI::Voice::VoiceChatPanel::ShowUsage();
+    return true;
+}
+
 bool HandleFinalPassCommand(std::wstring_view strCommand)
 {
     if (strCommand.compare(0, 6, L"$fxaa ") == 0)
@@ -491,6 +513,10 @@ ConsoleCommandResult CmuConsoleDebug::CheckCommand(const std::wstring& strComman
         return Handled();
     }
 #endif
+    if (CheckVoiceCommand(strCommand))
+    {
+        return Handled();
+    }
     if (strCommand.compare(L"$ping") == 0)
     {
         Network::Ping().Show(Network::RoundTripMeter::Clock::now());

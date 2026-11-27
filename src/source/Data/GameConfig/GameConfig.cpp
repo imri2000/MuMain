@@ -103,6 +103,12 @@ void GameConfig::Load()
     m_soundVolume  = ReadInt(CfgSectionAudio, CfgKeySoundVolume, CfgDefaultSoundVolume);
     m_musicVolume  = ReadInt(CfgSectionAudio, CfgKeyMusicVolume, CfgDefaultMusicVolume);
 
+    m_pushToTalkKey = ReadString(CfgSectionVoice, CfgKeyPushToTalkKey, CfgDefaultPushToTalkKey);
+    m_voiceVolume =
+        std::clamp(ReadInt(CfgSectionVoice, CfgKeyVoiceVolume, CfgDefaultVoiceVolume), 0, CfgMaxVoiceVolume);
+    m_voiceInputDevice = ReadString(CfgSectionVoice, CfgKeyVoiceInputDevice, CfgDefaultVoiceDevice);
+    m_voiceOutputDevice = ReadString(CfgSectionVoice, CfgKeyVoiceOutputDevice, CfgDefaultVoiceDevice);
+
     m_rememberMe        = ReadBool(CfgSectionLogin, CfgKeyRememberMe, CfgDefaultRememberMe);
     m_savePassword      = ReadBool(CfgSectionLogin, CfgKeySavePassword, CfgDefaultSavePassword);
     m_languageSelection = ReadString(CfgSectionLogin, CfgKeyLanguage, CfgDefaultLanguage);
@@ -164,6 +170,11 @@ void GameConfig::Save()
 
     WriteInt(CfgSectionAudio, CfgKeySoundVolume, m_soundVolume);
     WriteInt(CfgSectionAudio, CfgKeyMusicVolume, m_musicVolume);
+
+    WriteString(CfgSectionVoice, CfgKeyPushToTalkKey, m_pushToTalkKey);
+    WriteInt(CfgSectionVoice, CfgKeyVoiceVolume, m_voiceVolume);
+    WriteString(CfgSectionVoice, CfgKeyVoiceInputDevice, m_voiceInputDevice);
+    WriteString(CfgSectionVoice, CfgKeyVoiceOutputDevice, m_voiceOutputDevice);
 
     WriteBool(CfgSectionLogin, CfgKeyRememberMe, m_rememberMe);
     WriteBool(CfgSectionLogin, CfgKeySavePassword, m_savePassword);

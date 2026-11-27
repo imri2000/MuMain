@@ -9690,4 +9690,40 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Warp resets %d" xml:space="preserve">
     <value>R %d</value>
   </data>
+  <data name="VoicePanelTitle" xml:space="preserve">
+    <value>Voice: %ls</value>
+  </data>
+  <data name="VoicePanelHint" xml:space="preserve">
+    <value>Hold %ls to speak</value>
+  </data>
+  <data name="VoiceCannotSpeak" xml:space="preserve">
+    <value>No microphone: you can only listen</value>
+  </data>
+  <data name="VoiceJoined" xml:space="preserve">
+    <value>You joined the voice channel %ls. Hold %ls to speak.</value>
+  </data>
+  <data name="VoiceLeft" xml:space="preserve">
+    <value>You left the voice channel %ls.</value>
+  </data>
+  <data name="VoiceChannelFull" xml:space="preserve">
+    <value>The voice channel %ls is full.</value>
+  </data>
+  <data name="VoiceInvalidChannelName" xml:space="preserve">
+    <value>This is no valid name for a voice channel: use letters, digits, spaces, hyphens and underscores.</value>
+  </data>
+  <data name="VoiceNotAvailable" xml:space="preserve">
+    <value>The voice chat isn't available on this server.</value>
+  </data>
+  <data name="VoiceChatTitle" xml:space="preserve">
+    <value>Voice chat</value>
+  </data>
+  <data name="VoiceJoin" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="VoiceJoinPrompt" xml:space="preserve">
+    <value>The name of the voice channel to join:</value>
+  </data>
+  <data name="VoiceUsage" xml:space="preserve">
+    <value>$voice join &lt;name&gt; joins a voice channel, $voice leave leaves it, $voice alone asks for the name.</value>
+  </data>
 </root>

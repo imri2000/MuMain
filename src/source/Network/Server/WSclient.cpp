@@ -138,6 +138,10 @@ using namespace mu::ui::window;
 #include "Data/GameData/ItemData/ItemModelSlots.h"
 #include "GameLogic/Skills/SkillHotkeyConfiguration.h"
 #include "Network/RoundTripMeter.h"
+#include "Network/VoicePackets.h"
+#include "GameLogic/Voice/VoiceChat.h"
+#include "UI/Voice/VoiceChatPanel.h"
+#include "Data/GameConfig/GameConfig.h"
 
 #define MAX_DEBUG_MAX 10
 
@@ -13340,6 +13344,30 @@ void ReceiveDarkside(const BYTE* ReceiveBuffer)
     }
 }
 
+// The voice chat's messages (F5 0F, 11, 13); one that doesn't fit its length is dropped.
+static void ReceiveVoiceMessage(BYTE subcode, const BYTE* ReceiveBuffer, int32_t Size)
+{
+    auto& voice = GameLogic::Voice::Chat();
+    const auto size = static_cast<size_t>(Size);
+    if (subcode == 0x0F)
+    {
+        if (const auto result = Network::Voice::ReadJoinResult(ReceiveBuffer, size))
+        {
+            voice.OnJoinResult(*result);
+            UI::Voice::VoiceChatPanel::ShowJoinResult(*result, GameConfig::GetInstance().GetPushToTalkKey());
+        }
+    }
+    else if (subcode == 0x11)
+    {
+        if (auto members = Network::Voice::ReadMembers(ReceiveBuffer, size))
+            voice.OnMembers(std::move(*members));
+    }
+    else if (const auto data = Network::Voice::ReadVoiceData(ReceiveBuffer, size))
+    {
+        voice.OnVoiceData(*data, GameLogic::Voice::VoiceChat::Clock::now());
+    }
+}
+
 static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
 {
     auto received_span = std::span<const BYTE>(ReceiveBuffer, Size);
@@ -14064,6 +14092,10 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
             const uint32_t token = ReceiveBuffer[4] | (ReceiveBuffer[5] << 8) | (ReceiveBuffer[6] << 16) |
                                    (static_cast<uint32_t>(ReceiveBuffer[7]) << 24);
             Network::Ping().Answered(token, Network::RoundTripMeter::Clock::now());
+        }
+        else if (subcode == 0x0F || subcode == 0x11 || subcode == 0x13)
+        {
+            ReceiveVoiceMessage(subcode, ReceiveBuffer, Size);
         }
         else
         {

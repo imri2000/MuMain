@@ -232,3 +232,11 @@ mu_add_test(
         test_key_configuration_gate.cpp
         ${CMAKE_SOURCE_DIR}/src/source/GameLogic/KeyConfiguration/KeyConfigurationGate.cpp
 )
+
+mu_add_test(
+    NAME test_voice_chat_rules
+    SOURCES
+        test_voice_chat_rules.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/GameLogic/Voice/PushToTalkKey.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/GameLogic/Voice/VoiceSequence.cpp
+)

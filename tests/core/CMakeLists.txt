@@ -242,3 +242,11 @@ mu_add_test(
         SDL3::SDL3
         mu_test_path_resolve
 )
+
+mu_add_test(
+    NAME test_voice_mixer
+    SOURCES
+        test_voice_mixer.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Core/Platform/Audio/VoiceMixer.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/Core/Platform/Audio/VoicePcmRing.cpp
+)

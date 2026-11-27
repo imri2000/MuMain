@@ -107,6 +107,10 @@
 				<div class="region ping-corner" data-scale="hud">
 					<div class="slot" data-window="ping"></div>
 				</div>
+				<!-- The voice channel the player is in, at the right edge. -->
+				<div class="region voice-corner" data-scale="hud">
+					<div class="slot" data-window="voice"></div>
+				</div>
 				<!-- Where the friend list first opens: the corner above the HUD. -->
 				<div class="region free-bottom-right">
 					<div class="slot" data-window="friends"></div>

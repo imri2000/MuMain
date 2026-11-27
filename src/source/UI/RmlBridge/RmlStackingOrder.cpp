@@ -144,6 +144,8 @@ constexpr DocumentPlacement Placements[] = {
     {"notices.rml", NoticesDepth, AnyScene},
     // The ping ($ping), passive like the notices and over the windows.
     {"ping.rml", NoticesDepth, MainScene},
+    // The voice channel, passive like the ping.
+    {"voice.rml", NoticesDepth, MainScene},
     {"char_info_balloon.rml", SceneBalloonDepth, AnyScene},
     {"login.rml", SceneWindowDepth, AnyScene},
     {"login_main.rml", SceneWindowDepth, AnyScene},

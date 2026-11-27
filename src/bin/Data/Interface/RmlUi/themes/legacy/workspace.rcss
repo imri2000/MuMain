@@ -123,3 +123,5 @@ body {
 .diagnostics-corner { left: 0; top: 0; }
 /* The ping ($ping) in the top-right corner of the content area, below the header. */
 .ping-corner { right: 0; top: 0; }
+/* The voice channel at the right edge, a third of the way down, clear of the ping and the HUD. */
+.voice-corner { right: 0; top: 33%; }
