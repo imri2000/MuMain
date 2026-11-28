@@ -7416,6 +7416,24 @@
       "numbers": [
         {"number": 668, "maps": [45, 46, 47, 48, 49, 50]}
       ]
+    },
+    {
+      "name": {"en": "iceangel"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ICE_ANGEL",
+      "soundSet": "Valkyrie",
+      "scale": 1.1,
+      "equipment": {
+        "weapons": [
+          {
+            "group": 0,
+            "number": 2
+          }
+        ]
+      },
+      "numbers": [
+        {"number": 700, "maps": [2]}
+      ]
     }
   ]
 }

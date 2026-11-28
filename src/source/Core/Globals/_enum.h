@@ -4479,6 +4479,7 @@ enum EMonsterModelType : int
     MONSTER_MODEL_CRYPOS = 214,
     MONSTER_MODEL_CONDRA = 215,
     MONSTER_MODEL_NACONDRA = 216,
+    MONSTER_MODEL_ICE_ANGEL = 217,
     MONSTER_MODEL_COUNT,            // keep last: number of monster models
 };
 

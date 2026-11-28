@@ -2048,6 +2048,14 @@
       ]
     },
     {
+      "slot": "MONSTER_MODEL_ICE_ANGEL",
+      "file": "Data/Monster/IceAngel.bmd",
+      "textureFolders": ["Monster"],
+      "animations": {"stop1": 0.3, "stop2": 0.24000001, "walk": 0.40800002, "attack1": 0.39600003, "attack2": 0.39600003, "shock": 0.6},
+      "headBone": 16,
+      "linkBones": [26, 36]
+    },
+    {
       "slot": "MODEL_MERCHANT_FEMALE",
       "file": "Data/NPC/Female01.bmd",
       "textureFolders": ["NPC"],
